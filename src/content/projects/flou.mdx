@@ -1,0 +1,49 @@
+---
+name: "Flou"
+start: "2026-06"
+end: "2026-09"
+headline: true
+tech: ["machine-learning"]
+summary: "A smart nasal wearable for breathing and sleep, from a startup I co-founded."
+---
+
+## What it is
+
+Flou Health is a startup I co-founded in the summer of 2026. We were building a
+smart nasal wearable for breathing and sleep: a small sensor pod that measures
+airflow, breathing rate and heart rate right at the source, as a signal that
+wearables like Oura and Whoop don't capture. We got into the Ignite accelerator
+as one of the 6% of 200+ applicant teams.
+
+## How it's built
+
+I led our health insights work, from raw sensor signals to the features we used
+to make hardware decisions. In practice that meant prototyping and testing
+different sensor arrays, engineering physiology-informed features like heart
+rate variability from the raw signals, and benchmarking feature sets in ML
+models (such as an XGBoost sleep stage classifier) to see which hardware choices
+were actually worth it. I also set up provenance tracking for every recording
+session, logging the enclosure revision, firmware version, model version and git
+commit, so results stayed repeatable while the prototype kept changing.
+
+## Why I built it
+
+A friend from my military service asked me to join, and going through Ignite
+while owning a product's whole software pipeline seemed like a really good
+opportunity for me. It taught me a lot about engineering a product from zero to
+a prototype.
+
+## What was hard
+
+- Learning signal processing pretty much from scratch. I planned out a
+  self-directed ten-week curriculum on PPG signals, HRV features and sleep stage
+  classification, though in practice the actual work kept taking over.
+- Getting ground truth: real sleep stage labels come from a sleep lab, so I
+  reached out to sleep researchers about a PSG collaboration.
+- The pace. Ten weeks goes by really fast.
+
+## Where it's at
+
+I stepped away from Flou in the autumn of 2026. The team came together fast and
+we couldn't align on priorities, so I left. The biggest thing I took from it is
+to agree on roles and ownership upfront.

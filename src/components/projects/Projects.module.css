@@ -9,34 +9,84 @@
 .tile {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
   gap: 0.75em;
   font-size: 1rem;
 }
 
-.tile img,
-.noShot {
+/* Text runs left, as on the landing page's project cards. The extra class
+   outranks the centring every a.block-main gets in index.css */
+.grid > .tile {
+  align-items: stretch;
+  text-align: left;
+}
+
+/* ---------- Covers: a screenshot, a wordmark or a dashed frame ---------- */
+
+.cover {
   display: block;
   width: 100%;
   max-width: none;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  padding: 0;
   border: 1px solid var(--hairline);
 }
 
-/* No screenshot yet: an empty dashed frame, dashed for what's still to come */
+.tile .cover {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+/* No screenshot on a page: the same 16:9 as the screenshots that have one */
+.shot .cover:not(img) {
+  aspect-ratio: 16 / 9;
+}
+
+/* Ongoing, no screenshot yet: an empty dashed frame, dashed for what's
+   still to come */
 .noShot {
-  padding: 0;
   border-style: dashed;
 }
 
-.tileName {
+/* Finished or set aside, with no screenshot to show: the name as a title
+   card, ink like the screens beside it. Sized to its own width, so a long
+   name wraps the same way on a tile and on a page */
+.wordmark {
+  container-type: inline-size;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5em;
+  align-items: flex-end;
+  background-color: var(--ink);
+}
+
+.wordmark > span {
+  padding: 7cqi;
+  font-family: var(--font-family-h);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 12cqi, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--sky);
+  text-wrap: balance;
+}
+
+/* Name with its arrow beside it, as on the landing page's cards. The arrow
+   sits in the line of text, so a name that wraps keeps it after its last word */
+.tileName {
+  display: block;
+  padding: 0;
   font-size: 1.5rem;
   font-weight: 700;
+}
+
+.tileName .nowrap {
+  padding: 0;
+  font: inherit;
+  white-space: nowrap;
+}
+
+.tileName svg {
+  display: inline-block;
+  margin-left: 0.4em;
+  vertical-align: -0.1em;
 }
 
 .tileSummary {
@@ -75,12 +125,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.shot img {
-  display: block;
-  width: 100%;
-  max-width: none;
 }
 
 .facts {

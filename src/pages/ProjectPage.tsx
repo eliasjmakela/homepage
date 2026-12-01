@@ -2,11 +2,12 @@ import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
 import { Navigate, NavLink, useParams } from "react-router";
 
 import Footer from "../components/Footer";
+import ProjectCover from "../components/ProjectCover";
 import ProjectWhen from "../components/ProjectWhen";
 import Tag from "../components/Tag";
 import { mdxComponents } from "../components/mdxComponents";
 import styles from "../components/projects/Projects.module.css";
-import { getProject, SHOT_HEIGHT, SHOT_WIDTH, writeUps } from "../lib/projects";
+import { getProject, writeUps } from "../lib/projects";
 import { TECH } from "../lib/tech";
 import { usePageTitle } from "../lib/usePageTitle";
 
@@ -39,16 +40,9 @@ export default function ProjectPage() {
 
       <main className="column">
         <div className={`row ${styles.top}`}>
-          {project.img && (
-            <div className={`block-main ${styles.shot}`}>
-              <img
-                src={project.img}
-                alt={project.img_alt ?? ""}
-                width={SHOT_WIDTH}
-                height={SHOT_HEIGHT}
-              />
-            </div>
-          )}
+          <div className={`block-main ${styles.shot}`}>
+            <ProjectCover project={project} />
+          </div>
           <section className={`block-main ${styles.facts}`}>
             <p>{project.summary}</p>
             <p className={styles.meta}>

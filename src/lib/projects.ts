@@ -12,6 +12,8 @@ interface ProjectFrontmatter {
   paused?: boolean;
   /** Leads the landing page's project cards */
   featured?: boolean;
+  /** Also listed on the landing page, under the lead (two at most) */
+  headline?: boolean;
   /** Screenshot filename in src/assets/ */
   img?: string;
   img_alt?: string;

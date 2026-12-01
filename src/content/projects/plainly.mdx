@@ -1,0 +1,47 @@
+---
+name: "Plainly"
+start: "2026-11"
+end: "2026-11"
+img: "plainly.png"
+img_alt: "Plainly's role review page beside the role's finished constellation"
+headline: true
+repo: "https://github.com/eliasjmakela/junction2026-siberia"
+tech: ["react", "typescript"]
+summary: "A recruitment matchmaking tool for the City of Espoo, built at Junction 2026."
+---
+
+## What it is
+
+A recruitment matchmaking tool for recruitment events, built by our team of
+three at Junction 2026 for the City of Espoo's challenge. Companies start by
+defining the intent behind each role, and from that, AI drafts the application
+questions and scores applicants against them. Every score cites quotes straight
+from the application as evidence, and no invitation goes out without a person
+reviewing it first.
+
+## How it's built
+
+React and TypeScript. I was the team's only developer, so I defined the UI and
+the visual concept and steered development with Claude Code, keeping it focused
+on the things that mattered most, like human review and GDPR. The Impeccable
+plugin helped a lot with keeping the UI clean, and I had agents roleplay our
+different user groups walking through the UI to find the spots where things were
+unclear.
+
+## Why I built it
+
+At Since AI the week before, I saw how quickly things get screwy when everyone
+has their own agents working on the same project, so I wanted to see what
+building with agents looks like when one person holds the whole picture. It
+turned out to be a pretty fun way to spend a weekend!
+
+## What was hard
+
+- Making AI scores for applicants something a person can actually check, which
+  is why every score has to point to quotes from the application.
+- Keeping Claude from writing my reasoning into the product. After I corrected a
+  feature with roughly "this shouldn't be X but Y", the contrast started showing
+  up in the interface itself, with copy like "not a wizard but…". I ended up
+  writing standing rules into the project's product doc instead of fixing each
+  case by hand.
+- Fitting all of it into one weekend.

@@ -14,10 +14,12 @@ import {
 } from "../lib/projects";
 import { techLabel } from "../lib/tech";
 
-/** The featured project leads with its screenshot; the rest, newest first, are text rows */
+/** The featured project leads with its screenshot. Under it, up to two
+ *  headline projects, newest first, as text rows; the rest wait on the
+ *  projects page */
 const lead =
   projects.find((p) => p.featured && p.img) ?? projects.find((p) => p.img);
-const others = projects.filter((p) => p !== lead);
+const others = projects.filter((p) => p !== lead && p.headline).slice(0, 2);
 
 /** One plain line: the tech, when it ran and, unless it's finished, where it's at */
 function ProjectMeta({ project }: { project: Project }) {

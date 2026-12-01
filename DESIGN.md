@@ -159,6 +159,11 @@ components:
     backgroundColor: "{colors.toasted-butter}"
     rounded: "{rounded.none}"
     size: "0.65em"
+  wordmark:
+    backgroundColor: "{colors.ink-navy}"
+    textColor: "{colors.pale-sky}"
+    rounded: "{rounded.none}"
+    padding: "7cqi"
 ---
 
 # Design System: Elias Mäkelä
@@ -194,7 +199,7 @@ Every colour is a custom property on `:root` in `src/index.css`: `--accent` (Dee
 - **Toasted Butter** (`toasted-butter`, with `toasted-butter-light`): a 130° gradient (light → butter → light) used only for personal moments: the cat square beside the landing tagline, the "now" square on the CV path, the footer's "Say hi" tile, and the small end mark that closes every blog post. Decorative tiles stay put on hover; "Say hi" is a link, so it floods Deep Lagoon like every other link. The cat appears once per page: the "Say hi" tile carries the gold without it.
 
 ### Neutral
-- **Ink Navy** (`ink-navy`): all body text, headings, the focus ring, CV mini-bars, the now line and flag, connectors, the pawn, and code-block backgrounds.
+- **Ink Navy** (`ink-navy`): all body text, headings, the focus ring, CV mini-bars, the now line and flag, connectors, the pawn, code-block backgrounds, and the fill of a project wordmark.
 - **Hairline Black** (`hairline-black`): every border. At 30% alpha it is the tile shadow, at 10% the dimmed shadow, and at 15–16% the timeline grid lines.
 - **Pale Sky** (`pale-sky`): the resting fill of every tile, chip, control and entry, and the text colour on dark (code, now flag).
 - **Board Cyan** (`board-cyan`): the timeline surface tiles sit on, and the fill of anything "not yet": planned entries and future rails. It reads as unfilled but still hides lines behind it.
@@ -232,7 +237,7 @@ Every colour is a custom property on `:root` in `src/index.css`: `--accent` (Dee
 - **Pull quote** (Plex 600, 1.3rem, line-height 1.3, balanced): a line from the post on a paper tile.
 
 ### Named Rules
-**The One Serif Rule.** Fraunces is only for `h1` and the blog drop cap, which hands the headline's voice to the first letter of the text. Everything else, including h2 section headers and pull quotes, is Plex.
+**The One Serif Rule.** Fraunces is only for `h1`, the blog drop cap, which hands the headline's voice to the first letter of the text, and a project's wordmark, which is its page title standing in for a screenshot. Everything else, including h2 section headers, pull quotes and the project tile names under a wordmark, is Plex.
 
 **The Italic Is Metadata Rule.** Italic Plex marks secondary information: dates and spans, "Last updated", ruler years and hints. It is never used for emphasis in UI.
 
@@ -243,7 +248,8 @@ The page is a flex mosaic: tiles stacked in rows and columns, with a universal `
 - **Landing:** a square name tile (`clamp(20em, 25vw, 30em)`, `aspect-ratio: 1`) beside a stacked nav column whose three tiles share its height exactly, with sky to its right. Under it, the tagline tile stops short (55%) beside the 12rem cat square, and the two share a height. Then two equal halves: intro and "Right now" on the left, projects on the right. Each half keeps its own height, so sky shows under the shorter one. The footer's six columns put the "Say hi" edge on that same split.
 - **Blog posts:** two tiles across the grout, up to 60rem wide and centred: a thin folio tile, then the sheet. On the sheet the headline and standfirst span the width; below them the text runs in a 40rem column (about 75 characters) beside a 12rem tag rail. A post without tags keeps the same column and leaves the rail empty.
 - **Blog index:** the Back and "Blog" header row, then one sheet up to 60rem wide and centred, holding the lead and the archive rows.
-- **Project write-ups:** a single 45rem column, centred.
+- **Project pages:** the cover tile (3 parts) beside the facts tile (2 parts), every project alike, then the write-up in a single 60rem column, centred. 60rem runs past the 75-character measure of blog posts on purpose: write-ups are short.
+- **Projects index:** a grid of tiles at least 18rem wide, newest first. A row that comes up short leaves sky in the empty cell; don't fill it.
 - **CV:** a full-width board holding horizontal lanes (desktop) or a vertical path of squares (phones), with a sticky lane-label column and a minimap above.
 
 **Breakpoints:** at 700px every `.row` becomes a column, type steps down (h1 3rem, body 1rem), the cat square shrinks to 10rem, section labels and card names step down to Title Small (1.25rem), and the footer becomes "Say hi" over three link tiles. On blog posts the folio becomes two rows of two with a short date ("9 Nov 2026"), the tag rail folds into one row above the text, and pull quotes stop floating and sit full width between paragraphs. At 400px the tagline and page links shrink again, and the landing nav keeps the width its labels and arrows need: its tiles' side padding eases from 1.5em down to 0.75em at 320px, and the name square gives way instead.
@@ -317,9 +323,19 @@ The index is a front page on one sheet, built from the same derived facts as the
 - Lead and rows are flat and flood Deep Lagoon on hover; the whole block is the link. No tags and no "Read" label: tags live on the post's rail.
 - **Not used:** the butter end mark, the drop cap and Fraunces below "Blog"; those belong to a post.
 
+### Project covers
+Every project opens with a cover at the same size, on its index tile (16:10) and in the cover tile of its page (16:9), so a project without a screenshot keeps the shape of one that has it. Which cover it gets follows from its frontmatter; nothing to set by hand.
+- **Screenshot:** when `img` is set. Cropped to fill on the index, whole on the page.
+- **Wordmark:** finished or set aside, no screenshot. An Ink Navy title card with a hairline, the name in Fraunces 600 and Pale Sky, set bottom-left, balanced, line-height 0.95, -0.02em tracking. Size and padding follow the card's own width (12cqi, between 1.5rem and 6rem; 7cqi padding), so a long name wraps the same way on a tile and on a page. Ink, so it sits with the dark screens beside it; hidden from screen readers, since the name is right next to it.
+- **Dashed frame:** ongoing, no screenshot yet. Empty, Pale Sky, a dashed hairline: dashed for what's still to come. Never use it for finished work.
+- **Not used:** placeholder art, icons, or captions explaining a missing picture.
+
+### Projects index tiles
+- A tile holds the cover, then the name in Title with its arrow after the last word (kept together, so the arrow never wraps alone), the summary, and the span at the foot, level across a row. Everything is left-aligned, as on the landing cards.
+
 ### Landing projects
 - **Lead:** the one project with a picture, chosen by `featured: true` in its frontmatter. Its screenshot sits beside the text, whole and uncropped on black, so it reads as a screen.
-- **Rows:** every other project is a text row, newest first: name and arrow, summary, then one plain metadata line with the tech, the span in italic and, unless it's finished, its status ("C# · *2021–2022* · Set aside", "Rust · *2026* · Ongoing"). An ongoing span drops its trailing dash, since the status says it. Rows keep a single hairline; their status is already in words.
+- **Rows:** at most two more, the projects marked `headline: true`, newest first. The rest are one step away through "To the projects page" under them. Each row is name and arrow, summary, then one plain metadata line with the tech, the span in italic and, unless it's finished, its status ("C# · *2021–2022* · Set aside", "Rust · *2026* · Ongoing"). An ongoing span drops its trailing dash, since the status says it. Rows keep a single hairline; their status is already in words.
 - Both are flat, outlined cards on the Projects tile, and the whole card is the link.
 
 ### Focus
@@ -352,6 +368,6 @@ The index is a front page on one sheet, built from the same derived facts as the
 - **Don't** use Deep Lagoon as a resting fill or for decoration.
 - **Don't** add gradients beyond the sky ground and the Toasted Butter personal tiles.
 - **Don't** borrow a newspaper's double or dashed rules for decoration; on this site line style means time.
-- **Don't** use Fraunces below `h1`, or for UI text. The blog drop cap is the one exception.
+- **Don't** use Fraunces below `h1`, or for UI text. The blog drop cap and the project wordmark are the only exceptions.
 - **Don't** add texture, paper grain or other skeuomorphic detail. The cut-paper feeling stays abstract.
 - **Don't** put a shadow or hover lift on chips, tags or anything else that sits on a tile.

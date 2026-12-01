@@ -1,0 +1,46 @@
+---
+name: "Song Release Year Prediction"
+start: "2026-09"
+end: "2026-10"
+tech: ["python", "machine-learning"]
+summary: "Predicting the year a song came out from its audio features alone."
+---
+
+## What it is
+
+My project for Aalto's Machine Learning course (CS-C3240), where I tried to
+predict the year a song came out from its audio features alone, using a Kaggle
+dataset of over 170,000 Spotify tracks from 1921 to 2020.
+
+## How it's built
+
+Python, pandas and scikit-learn in a Jupyter notebook. I framed it as a
+supervised regression problem on 12 audio features, like danceability, energy
+and acousticness. I also tried one-hot encoding the musical key, but dropped it
+since it didn't improve performance at all. Things like the artist, the song's
+name and its popularity were left out. I compared Ridge-regularized polynomial
+regression with a random forest, tuning the hyperparameters of both on a
+held-out validation set. The random forest ended up with a mean absolute error
+of 10.4 years on the test set, against 11.6 years for the best polynomial model.
+
+## Why I built it
+
+I find it really fun to take data that on its own doesn't say or decide anything
+and use it to rigorously infer things, kind of uncovering structure in the way
+the world works. This was a nice chance to do that properly from start to
+finish.
+
+## What was hard
+
+- Deciding which columns to leave out, and being able to justify each one in the
+  report.
+- Small pandas bugs that quietly broke things, like a dropna that did nothing
+  because I never assigned the result back.
+- Keeping the validation and test sets honest, so the final number actually
+  means something.
+
+## Where it's at
+
+Done, as part of the course in autumn 2026, and it got full marks. Ten years of
+error is still quite a lot, so I guess audio features only tell part of the
+story about when a song was made.

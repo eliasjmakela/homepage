@@ -62,7 +62,8 @@ function resolve(raw: RawEntry): CvEntry {
     const end = raw.end === undefined ? p.end : raw.end;
     return {
       id: p.slug,
-      kind: "project",
+      // a work entry can point at its project too, e.g. a startup
+      kind: raw.kind,
       title: raw.title ?? p.name,
       org: raw.org ?? "Personal project",
       start: toYear(raw.start ?? p.start),

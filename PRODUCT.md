@@ -43,7 +43,7 @@ A personal site built and maintained by its owner, about one person's real path:
 
 ## Evidence on Hand
 
-- **Projects:** project write-ups and screenshots for Chip26, Chat26 and Intel26 in `src/assets/`, plus a Rust database stub.
+- **Projects:** project write-ups for Chip26, Chat26, Intel26, Plainly (Junction 2026), Flou and a song release year prediction course project, with screenshots for Chip26, Chat26, Intel26 and Plainly in `src/assets/`, plus a Rust database stub.
 - **CV facts:** the entries in `src/content/cv.json`, including the Trineria Oy traineeship, Hyvinkään Lukio results, an International Philosophy Olympiad honourable mention, military service, Aalto University and Flou Health.
 - **Writing:** one blog post so far.
 - **Contact and profiles:** GitHub, LeetCode, LinkedIn and email (`hello@eliasmakela.fi`).

@@ -56,6 +56,7 @@
     },
     {
       "kind": "work",
+      "project": "Flou",
       "title": "Ignite accelerator",
       "org": "Flou Health, co-founder",
       "start": "2026-06",
@@ -74,12 +75,13 @@
     },
     {
       "kind": "project",
+      "project": "Plainly",
       "title": "Junction 2026",
       "org": "Hackathon, Espoo",
       "start": "2026-11",
       "end": "2026-11",
       "tech": [],
-      "desc": "Took part in the main event of Junction, Europe's leading hackathon."
+      "desc": "Took part in the main event of Junction, Europe's leading hackathon. Built Plainly for the City of Espoo's challenge as the only developer on our team of three."
     },
     {
       "kind": "project",
@@ -99,6 +101,11 @@
       "kind": "project",
       "project": "Rust database",
       "org": "Learning project"
+    },
+    {
+      "kind": "project",
+      "project": "Song Release Year Prediction",
+      "org": "Course project, Aalto"
     }
   ]
 }
